@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unstuck psychologist application</title>
+<link rel="icon" href="favicon.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--green:#066b40;--ink:#14261d;--muted:#55665d;--line:#c9d6ce;--bg:#f3f7f4;--orange:#ff8a14;--lime:#a8d52a}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.bar{height:6px;background:linear-gradient(90deg,var(--orange),var(--lime),var(--green))}
+.in{padding:28px clamp(18px,5vw,36px)}
+.logo{display:block;width:220px;max-width:70%;height:auto;margin:0 auto 20px}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 6px;text-align:center}
+.lead{color:var(--muted);margin:0 0 26px;text-align:center}
+fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+legend{font-weight:700;color:var(--green);padding:0;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:.9rem}
+small{font-weight:400;color:var(--muted)}
+input:not([type=checkbox]),select{display:block;width:100%;margin-top:5px;padding:10px 12px;font:inherit;font-weight:400;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-height:46px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-bottom:18px}
+.consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--green);flex:none}
+button,.btn{display:block;width:100%;padding:14px;font:inherit;font-weight:700;background:var(--green);color:#fff;border:0;border-radius:8px;cursor:pointer;text-align:center;text-decoration:none}
+button:hover,.btn:hover{background:#04502f}
+#note{margin:12px 0 0;text-align:center;font-weight:600;color:#9a4b00}
+.hp{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main><div class="card"><div class="bar"></div><div class="in">
+<img class="logo" src="logo.png" width="720" height="537" alt="Unstuck">
+<h1>Apply to join Unstuck as a psychologist</h1>
+<p class="lead">Takes about 3 minutes. Keep your CV ready.</p>
+<form name="psychologist-application" method="POST" action="/thanks.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company">
+<input type="hidden" name="form-name" value="psychologist-application">
+<p class="hp" aria-hidden="true"><label>Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label></p>
+
+<fieldset><legend>About you</legend><div class="grid">
+<label class="full">Full name<input name="name" autocomplete="name" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Mobile number<input type="tel" name="phone" autocomplete="tel" required pattern="(\+91[ \-]?)?[6-9][0-9]{4}[ \-]?[0-9]{5}" title="10-digit Indian mobile number, with or without +91" placeholder="98765 43210"></label>
+<label class="full">City and state<input name="location" required placeholder="Pune, Maharashtra"></label>
+</div></fieldset>
+
+<fieldset><legend>Qualification and practice</legend><div class="grid">
+<label class="full">Highest qualification in psychology<select name="qualification" id="qualification" required><option value="">Select</option><option>MA / MSc Psychology</option><option>MA / MSc Clinical Psychology</option><option>PG Diploma</option><option>MPhil Clinical Psychology</option><option>PsyD Clinical Psychology</option><option>PhD Psychology</option><option>Other</option></select></label>
+<label class="">Professional registration<select name="registration" id="registration" required><option value="">Select</option><option>RCI (CRR number)</option><option>NCAHP / State Council</option><option>Applied or in process</option><option>Not registered</option></select></label>
+<label id="regwrap">Registration number<input name="registration_number" id="regno"></label>
+<label class="">Experience after qualification<select name="experience" id="experience" required><option value="">Select</option><option>Fresher</option><option>Less than 1 year</option><option>1 to 3 years</option><option>3 to 5 years</option><option>More than 5 years</option></select></label>
+<label>Languages for sessions<input name="languages" required placeholder="English, Hindi"></label>
+</div></fieldset>
+
+<fieldset><legend>Availability</legend><div class="grid">
+<label class="">Looking for<select name="work_type" id="work_type" required><option value="">Select</option><option>Full-time</option><option>Part-time</option><option>Either</option></select></label>
+<label class="">Preferred mode<select name="mode" id="mode" required><option value="">Select</option><option>Online</option><option>In person</option><option>Either</option></select></label>
+<label class="full">CV <small>PDF or Word, up to 5 MB</small><input type="file" name="cv" id="cv" accept=".pdf,.doc,.docx" required></label>
+</div></fieldset>
+
+<label class="consent"><input type="checkbox" name="consent" value="Yes" required><span>I confirm these details are correct, and I agree to Unstuck using them to assess my application and contact me about it.</span></label>
+<button type="submit">Submit application</button>
+<p id="note" role="alert" hidden></p>
+</form>
+<script>
+const $=id=>document.getElementById(id), note=$('note');
+function sync(){const v=$('registration').value, has=v.startsWith('RCI')||v.startsWith('NCAHP');$('regwrap').hidden=!has;$('regno').required=has;if(!has)$('regno').value='';}
+$('registration').addEventListener('change',sync); sync();
+$('cv').addEventListener('change',e=>{const f=e.target.files[0];e.target.setCustomValidity(f&&f.size>5*1024*1024?'Please choose a file under 5 MB.':'');e.target.reportValidity();});
+document.querySelector('form').addEventListener('submit',e=>{if(location.protocol==='file:'){e.preventDefault();note.textContent='Preview only: nothing was sent. Publish the site to receive applications.';note.hidden=false;}});
+</script>
+</div></div></main>
+</body>
+</html>
